@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Privacy Brief — NasdaqistanIntel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="brand">
+        <svg class="seal" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="var(--manila)" stroke-width="2"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="var(--manila-dim)" stroke-width="1"/>
+          <path d="M50 9 L58 45 L91 50 L58 55 L50 91 L42 55 L9 50 L42 45 Z" fill="var(--manila)" opacity="0.9"/>
+        </svg>
+        <div class="brand-text">
+          <h1><b>NASDAQISTAN</b> INTEL</h1>
+          <div class="tag">Field Dashboard · Case File 0X-NQ</div>
+        </div>
+      </div>
+      <div class="mast-right">
+        <span class="stamp-badge">Legal</span>
+        <div class="mast-clock" id="mastClock">Local time: --:--:--</div>
+      </div>
+    </div>
+    <nav class="tabnav">
+      <a href="index.html">Dashboard</a>
+      <a href="news.html">News Wire</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="privacy.html" class="active">Privacy Brief</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc">
+      <div class="section-title">Privacy Brief</div>
+      <div class="panel">
+        <div class="updated">Template — last edited by you: fill in a real date before publishing.</div>
+
+        <p><strong>This is a starting template, not a finished legal document.</strong> It's written in plain language to match the tone of this site, but privacy law (GDPR, CCPA, and others depending on where your visitors are) has specific requirements this template doesn't try to satisfy on its own. Have it reviewed before you rely on it, especially if the site ever handles real user data.</p>
+
+        <h2>What this site actually does today</h2>
+        <p>As shipped, NasdaqistanIntel is a static site with no backend. There is no server collecting analytics, no database, and no company behind the "agency" branding — it's a personal trading toolkit. Everything described below reflects the demo build; update it as the site changes.</p>
+
+        <h2>Account data</h2>
+        <p>The login and registration pages store a codename and passphrase in your browser's local storage. This data never leaves your device — there is no server to send it to. It is not encrypted at rest, is visible to anyone with access to the browser, and is erased if site data is cleared. It is not a substitute for real authentication.</p>
+
+        <h2>Trade journal</h2>
+        <p>Journal entries you log on the dashboard are stored the same way, scoped to the codename you're logged in as (or as a guest if you're not logged in). Nothing is transmitted anywhere.</p>
+
+        <h2>Cookies and tracking</h2>
+        <p>This template ships with no analytics, ad trackers, or third-party cookies. If you add any (an analytics script, an ad network, a live news API that sets cookies), disclose it here and update this section to describe what's collected and why.</p>
+
+        <h2>Third-party links</h2>
+        <p>The News Wire page links out to external news sources. Once a visitor clicks through, that site's own privacy policy applies — this document doesn't cover anywhere else.</p>
+
+        <h2>If you add a real backend</h2>
+        <p>The moment this site talks to a server — real accounts, a database, payments, a live API with a hidden key — this page needs a real rewrite: what's collected, why, how long it's kept, who it's shared with, how people can request deletion, and which law applies to your users. That's the point where a template stops being enough.</p>
+
+        <h2>Contact</h2>
+        <p>Replace this line with a real contact method before publishing, if this ever needs one.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>NasdaqistanIntel — a fictional desk, a real toolkit. Not investment advice.</span>
+    <span>Template privacy policy — not legal advice.</span>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script>niMastClock('mastClock');</script>
+</body>
+</html>

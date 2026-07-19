@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NasdaqistanIntel — Field Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An ICT-style Nasdaq killzone map, fair value gap reader, risk sizing desk, and trade journal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="brand">
+        <svg class="seal" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="var(--manila)" stroke-width="2"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="var(--manila-dim)" stroke-width="1"/>
+          <path d="M50 9 L58 45 L91 50 L58 55 L50 91 L42 55 L9 50 L42 45 Z" fill="var(--manila)" opacity="0.9"/>
+        </svg>
+        <div class="brand-text">
+          <h1 class="redact"><b>NASDAQISTAN</b> INTEL</h1>
+          <div class="tag">Field Dashboard · Case File 0X-NQ</div>
+        </div>
+      </div>
+      <div class="mast-right">
+        <span class="stamp-badge">Unclassified — Demo Build</span>
+        <div class="mast-clock" id="mastClock">Local time: --:--:--</div>
+        <div class="mast-clock" id="authBadge"></div>
+      </div>
+    </div>
+    <nav class="tabnav">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="news.html">News Wire</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="privacy.html">Privacy Brief</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="section-title">Killzone Timeline — your local time</div>
+      <div class="panel">
+        <div class="session-strip" id="kzTrack"></div>
+        <div class="session-hours" id="kzHours"></div>
+        <div class="pill-row" id="kzBadge" style="margin-top:12px;"></div>
+        <div class="pill-row" style="margin-top:10px;">
+          <span><span class="dot" style="background:#3a4636"></span>Asian</span>
+          <span><span class="dot" style="background:#4a5a44"></span>London / Close</span>
+          <span><span class="dot" style="background:#786a49"></span>NY AM / PM</span>
+          <span><span class="dot" style="background:#33392e"></span>NY Lunch</span>
+        </div>
+        <div class="form-note">Sessions are pinned to US Eastern time and converted to your browser's clock. Currently assumes Eastern Daylight Time (EDT, UTC-4) — shift by an hour outside US DST.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Candles — Fair Value Gaps &amp; Order Blocks</div>
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+          <button id="btnSample">Load sample data</button>
+          <button id="btnPlot">Parse &amp; plot</button>
+          <label style="font-size:11px; color:var(--ink-dim); display:flex; align-items:center; gap:5px;"><input type="checkbox" id="toggleFvg" checked> Fair Value Gaps</label>
+          <label style="font-size:11px; color:var(--ink-dim); display:flex; align-items:center; gap:5px;"><input type="checkbox" id="toggleOb" checked> Order Blocks</label>
+        </div>
+        <textarea id="candleInput" style="height:80px;" placeholder="Paste candles, one per line: date,open,high,low,close"></textarea>
+        <canvas id="chartCanvas" width="1000" height="400" style="width:100%; display:block; margin-top:10px; border:1px solid var(--line); background:var(--panel-2);"></canvas>
+        <div class="form-note" id="chartStats"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Risk &amp; Position Size</div>
+      <div class="panel">
+        <div class="grid-fit">
+          <div class="field">
+            <label>Instrument</label>
+            <select id="instrument">
+              <option value="20">NQ — E-mini Nasdaq ($20/pt)</option>
+              <option value="2">MNQ — Micro Nasdaq ($2/pt)</option>
+              <option value="1">QQQ — shares ($1/pt)</option>
+              <option value="custom">Custom $/pt</option>
+            </select>
+          </div>
+          <div class="field" id="customPtWrap" style="display:none;">
+            <label>Custom $ / point</label>
+            <input type="number" id="customPt" value="1" step="0.01">
+          </div>
+          <div class="field"><label>Account size ($)</label><input type="number" id="accountSize" value="10000" step="100"></div>
+          <div class="field"><label>Risk per trade (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div>
+          <div class="field"><label>Entry price</label><input type="number" id="entryPx" value="18500" step="0.25"></div>
+          <div class="field"><label>Stop price</label><input type="number" id="stopPx" value="18475" step="0.25"></div>
+          <div class="field"><label>Target price</label><input type="number" id="targetPx" value="18560" step="0.25"></div>
+        </div>
+        <div class="grid-fit" id="calcOut" style="margin-top:16px; border-top:1px dashed var(--line); padding-top:16px;"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Trade Journal</div>
+      <div class="panel">
+        <div class="grid-fit" style="margin-bottom:14px;">
+          <input type="date" id="jDate">
+          <select id="jSetup"><option>FVG fill</option><option>Order block</option><option>Liquidity sweep</option><option>Breaker block</option><option>Other</option></select>
+          <select id="jDir"><option>Long</option><option>Short</option></select>
+          <select id="jResult"><option>Win</option><option>Loss</option><option>Breakeven</option></select>
+          <input type="number" id="jR" placeholder="R multiple" step="0.1">
+          <input type="text" id="jNotes" placeholder="Notes">
+        </div>
+        <button id="btnAddTrade">Add entry</button>
+        <div class="form-note" id="journalScope" style="margin-top:14px;"></div>
+        <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:14px;">
+          <thead><tr style="text-align:left; color:var(--ink-dim); font-size:9px; text-transform:uppercase; letter-spacing:0.05em;">
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">Date</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">Setup</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">Dir</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">Result</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">R</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);">Notes</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--line);"></th>
+          </tr></thead>
+          <tbody id="jBody"></tbody>
+        </table>
+        <div class="grid-fit" id="jStats" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>NasdaqistanIntel — a fictional desk, a real toolkit. Not investment advice.</span>
+    <span><a href="privacy.html">Privacy Brief</a> · Source on <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/dashboard.js"></script>
+<script>
+  niMastClock('mastClock');
+  niAuthBadge('authBadge');
+  niBuildSessionStrip('kzTrack','kzHours','kzBadge');
+  niInitChart();
+  niInitCalc();
+  niInitJournal();
+</script>
+</body>
+</html>
